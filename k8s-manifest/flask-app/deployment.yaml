@@ -1,21 +1,54 @@
+
 # Flask Deployment
 apiVersion: apps/v1
 kind: Deployment
+
 metadata:
   name: flask-deployment
   namespace: flask-app
+  labels:
+    app: flask
+
 spec:
   replicas: 2
+
   selector:
     matchLabels:
       app: flask
+
   template:
     metadata:
       labels:
         app: flask
+
     spec:
       containers:
-      - name: flask
-        image: osamasdevopslearning/two-tier-app:v1
-        ports:
-        - containerPort: 5000
+        - name: flask
+          image: osamasdevopslearning/two-tier-app:v1
+          imagePullPolicy: Always
+
+          ports:
+            - containerPort: 5000
+              name: http
+              protocol: TCP
+
+          env:
+            - name: MYSQL_HOST
+              value: "mysql-service.mysql-db.svc.cluster.local"
+
+            - name: MYSQL_USER
+              value: "root"
+
+            - name: MYSQL_PASSWORD
+              value: "rootpassword"
+
+            - name: MYSQL_DB
+              value: "mysql"
+
+          resources:
+            requests:
+              cpu: "100m"
+              memory: "128Mi"
+            limits:
+              cpu: "500m"
+              memory: "512Mi"
