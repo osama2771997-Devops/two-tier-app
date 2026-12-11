@@ -1,4 +1,3 @@
-
 # Flask Deployment
 apiVersion: apps/v1
 kind: Deployment
@@ -24,26 +23,21 @@ spec:
     spec:
       containers:
         - name: flask
-          image: osamasdevopslearning/two-tier-app:v1
-          imagePullPolicy: Always
-
-          ports:
-            - containerPort: 5000
-              name: http
-              protocol: TCP
-
+          image: osamasdevopslearning/two-tier-app:v2
           env:
             - name: MYSQL_HOST
               value: "mysql-service.mysql-db.svc.cluster.local"
 
-            - name: MYSQL_USER
-              value: "root"
+          imagePullPolicy: Always
 
-            - name: MYSQL_PASSWORD
-              value: "rootpassword"
+          ports:
+            - containerPort: 5000
 
-            - name: MYSQL_DB
-              value: "mysql"
+          envFrom:
+            - secretRef:
+                name: mysql-secret
+            - configMapRef:
+                name: mysql-config
 
           resources:
             requests:
