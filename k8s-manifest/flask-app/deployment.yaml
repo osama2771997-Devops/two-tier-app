@@ -23,11 +23,7 @@ spec:
     spec:
       containers:
         - name: flask
-          image: osamasdevopslearning/two-tier-app:v2
-          env:
-            - name: MYSQL_HOST
-              value: "mysql-service.mysql-db.svc.cluster.local"
-
+          image: osamasdevopslearning/two-tier-app:v3
           imagePullPolicy: Always
 
           ports:
